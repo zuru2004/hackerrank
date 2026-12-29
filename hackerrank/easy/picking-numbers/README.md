@@ -42,7 +42,7 @@ The second line contains $n$ space-separated integers, each an $a[i]$.
 **Language:** Java  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-29T18:39:10.282Z  
+**Submitted:** 2026-12-29T19:11:45.714Z  
 
 ```java
 import java.io.*;
