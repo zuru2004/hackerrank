@@ -55,9 +55,9 @@ If we had started at the first tree, we would only pick from trees [1,2].
 ## Solution
 
 **Language:** Java  
-**Runtime:** 0 ms  
-**Memory:** 42.6 MB  
-**Submitted:** 2027-01-01T17:39:42.988Z  
+**Runtime:** 58 ms (beats 19.36%)  
+**Memory:** 69.6 MB (beats 70.17%)  
+**Submitted:** 2027-01-01T17:39:47.580Z  
 
 ```java
 class Solution {
@@ -68,7 +68,7 @@ class Solution {
             res.put(fruits[high],res.getOrDefault(fruits[high],0)+1);
             while(res.size()>2){
                 if(res.get(fruits[low])>1)
-                res.put(fruits[low],res.get(fruits[low]-1));
+                res.put(fruits[low],res.get(fruits[low])-1);
                 else
                 res.remove(fruits[low]);
                 low++;
