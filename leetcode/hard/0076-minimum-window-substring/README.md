@@ -56,43 +56,40 @@ Since the largest window of s only has one 'a', return empty string.
 ## Solution
 
 **Language:** Java  
-**Runtime:** 20 ms (beats 35.58%)  
-**Memory:** 45.9 MB (beats 50.49%)  
-**Submitted:** 2027-01-02T12:46:20.994Z  
+**Runtime:** 18 ms (beats 40.99%)  
+**Memory:** 46.8 MB (beats 35.89%)  
+**Submitted:** 2027-01-02T13:43:36.573Z  
 
 ```java
 class Solution {
     public String minWindow(String s, String t) {
-        if (s.isEmpty() || t.isEmpty() || s.length() < t.length())
-            return "";
-        Map<Character, Integer> res = new HashMap<>();
-        for (char c : t.toCharArray()) {
-            res.put(c, res.getOrDefault(c, 0) + 1);
+        if(s.length()<t.length() || s.isEmpty() || t.isEmpty()) return "";
+        Map<Character,Integer> res =new HashMap<>();
+        int low=0,diff=Integer.MAX_VALUE,minstart=0,matched=0;
+        for(char c: t.toCharArray()){
+        res.put(c,res.getOrDefault(c,0)+1);
         }
-        int low = 0, diff = Integer.MAX_VALUE, matched = 0, minstart = 0;
-        for (int high = 0; high < s.length(); high++) {
-            char right = s.charAt(high);
-            if (res.containsKey(right)) {
-                res.put(right, res.get(right) - 1);
-                if (res.get(right) >= 0)
-                    matched++;
+        for(int high=0;high<s.length();high++){
+            char right=s.charAt(high);
+            if(res.containsKey(right)){
+                res.put(right,res.get(right)-1);
+                if(res.get(right)>=0) matched++;
             }
-            while (matched == t.length()) {
-                int len = high - low + 1;
-                if (len < diff) {
-                    diff = len;
-                    minstart = low;
+            while(matched==t.length()){
+                int len=high-low+1;
+                if(len<diff){
+                    diff=len;
+                    minstart=low;
                 }
-                char left = s.charAt(low);
-                if (res.containsKey(left)) {
-                    res.put(left, res.get(left) + 1);
-                    if (res.get(left) > 0)
-                        matched--;
-                }
-                low++;
+                char left=s.charAt(low);
+                 if(res.containsKey(left)){
+                res.put(left,res.get(left)+1);
+                if(res.get(left)>0) matched--;
+            }
+            low++;
             }
         }
-        return diff == Integer.MAX_VALUE ? "" : s.substring(minstart, minstart + diff);
+        return diff==Integer.MAX_VALUE ? "":s.substring(minstart,minstart+diff);
     }
 }
 ```
